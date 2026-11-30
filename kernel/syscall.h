@@ -25,3 +25,4 @@
 #define SYS_getprocs 24 // PA2 TASK 1 - define getprocs syscall info
 #define SYS_getpriority 25 // PA2 TASK 2 - define getpriority syscall info
 #define SYS_setpriority 26 //PA2 TASK 2 - define setpriority syscall info
+#define SYS_rename 27 // PA5 TASK 1-2 - define rename syscall info

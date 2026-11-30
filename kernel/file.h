@@ -7,6 +7,8 @@ struct file {
   struct inode *ip;  // FD_INODE and FD_DEVICE
   uint off;          // FD_INODE
   short major;       // FD_DEVICE
+
+  int append; // PA5 TASK 1 - add append field to denote if the file was opened with O_APPEND (if this value is not zero, the file was opened with O_APPEND)
 };
 
 #define major(dev)  ((dev) >> 16 & 0xFFFF)

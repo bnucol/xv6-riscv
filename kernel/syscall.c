@@ -107,6 +107,7 @@ extern uint64 sys_wait2(void); // TASK 4 - add wait2 system call info
 extern uint64 sys_getprocs(void); // PA2 TASK 1 - add getprocs system call info
 extern uint64 sys_getpriority(void); // PA2 TASK 2 - add getpriority system call info
 extern uint64 sys_setpriority(void); // PA2 TASK 2 - add setpriority system call info
+extern uint64 sys_rename(void); // PA5 TASK 1-2 - add rename system call info
 
 // An array mapping syscall numbers from syscall.h
 // to the function that handles the system call.
@@ -138,6 +139,7 @@ static uint64 (*syscalls[])(void) = {
   [SYS_getprocs]= sys_getprocs, // PA2 TASK 1 - add getprocs system call info
   [SYS_getpriority] = sys_getpriority, // PA2 TASK 2 - add getpriority system call info
   [SYS_setpriority] = sys_setpriority, // PA2 TASK 2 - add setpriority system call info
+  [SYS_rename]  = sys_rename, // PA5 TASK 1-2 - add rename system call info
   // clang-format on
 };
 
