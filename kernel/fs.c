@@ -180,12 +180,18 @@ struct {
   struct inode inode[NINODE];
 } itable;
 
+// PA5 TASK 2 - serializes all renames, so the shape of the directory
+// tree (which directory is inside which) cannot change while a rename
+// checks for cycles and picks its lock order.
+struct sleeplock renamelock;
+
 void
 iinit()
 {
   int i = 0;
 
   initlock(&itable.lock, "itable");
+  initsleeplock(&renamelock, "rename"); // PA5 TASK 2
   for (i = 0; i < NINODE; i++) {
     initsleeplock(&itable.inode[i].lock, "inode");
   }
